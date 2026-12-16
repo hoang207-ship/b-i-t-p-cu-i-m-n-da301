@@ -1,0 +1,99 @@
+erDiagram
+    CINEMAS ||--|{ SCREENS : "has (1:N)"
+    CINEMAS ||--|{ SHOWTIMES : "hosts (1:N)"
+    CINEMAS ||--|{ MEMBERS : "home_cinema (1:N)"
+    CINEMAS ||--|{ CONCESSIONS : "sells_at (1:N)"
+    CINEMAS ||--|{ ONLINE_REVIEWS : "reviewed_at (1:N)"
+    SCREENS ||--|{ SHOWTIMES : "scheduled_in (1:N)"
+    MOVIES ||--|{ SHOWTIMES : "screened_as (1:N)"
+    CALENDAR_VN_2024_2025 ||--o{ SHOWTIMES : "show_date (1:N)"
+    SHOWTIMES ||--o{ TICKETS : "sells (1:N)"
+    MEMBERS ||--o{ TICKETS : "loyalty_scan (0..1:N)"
+    TICKETS }|--o{ CONCESSIONS : "linked_via_booking_id (0..1:N)"
+
+    CINEMAS {
+        varchar cinema_id PK
+        varchar cinema_name
+        varchar city
+        varchar district
+        int open_year
+    }
+    SCREENS {
+        varchar screen_id PK
+        varchar cinema_id FK
+        int screen_no
+        varchar screen_type
+        int seats
+    }
+    MOVIES {
+        varchar movie_id PK
+        varchar title
+        varchar genre
+        varchar origin
+        date release_date
+        int runtime_min
+        varchar age_rating
+        varchar distributor
+        int partner_title
+    }
+    MEMBERS {
+        varchar member_id PK
+        date join_date
+        varchar tier
+        varchar gender
+        int birth_year
+        varchar home_cinema FK
+    }
+    SHOWTIMES {
+        varchar show_id PK
+        varchar cinema_id FK
+        varchar screen_id FK
+        varchar movie_id FK
+        timestamp show_start
+        varchar format
+        bigint base_price
+        int seats_available
+    }
+    TICKETS {
+        varchar ticket_id PK
+        varchar booking_id
+        varchar show_id FK
+        timestamp booking_ts
+        varchar channel
+        varchar ticket_type
+        varchar seat_type
+        bigint price_paid
+        varchar member_id FK
+    }
+    CONCESSIONS {
+        varchar concession_id PK
+        varchar cinema_id FK
+        timestamp txn_ts
+        varchar booking_id FK
+        varchar purchase_channel
+        varchar item
+        int quantity
+        bigint amount
+    }
+    ONLINE_REVIEWS {
+        varchar review_id PK
+        varchar cinema_id FK
+        date review_date
+        varchar platform
+        int rating
+        varchar review_text
+    }
+    CALENDAR_VN_2024_2025 {
+        date date PK
+        int year
+        int day_of_week_num
+        varchar day_of_week_vn
+        int is_weekend
+        int is_tuesday
+        int is_tuesday_45k
+        int is_tet_holiday
+        int is_public_holiday
+        int is_holiday_break
+        int is_summer_break
+        varchar day_category
+    }

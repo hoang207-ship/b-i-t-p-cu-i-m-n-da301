@@ -1,0 +1,754 @@
+{
+  "generated_at": "2026-12-16T13:19:04",
+  "anti_leakage_protocol": {
+    "holdout_period": "2025-10-01 to 2025-12-31 (27,495 showtimes)",
+    "train_period": "2024-01-01 to 2025-09-30 (191,522 showtimes)",
+    "min_feature_lag_days": 7,
+    "automated_lag_assertion_passed": true,
+    "target_show_prebooking_tickets_used": false,
+    "holdout_evaluated_single_shot": true
+  },
+  "cat_features": [
+    "cinema_id",
+    "city",
+    "screen_id",
+    "screen_type",
+    "format",
+    "genre",
+    "origin",
+    "age_rating",
+    "distributor",
+    "time_slot",
+    "holiday_type",
+    "day_category"
+  ],
+  "num_features": [
+    "cinema_open_year",
+    "screen_no",
+    "seats_available",
+    "inv_seats",
+    "base_price",
+    "partner_title",
+    "runtime_min",
+    "show_hour",
+    "show_minute",
+    "day_of_week",
+    "show_month",
+    "is_weekend",
+    "is_tuesday",
+    "is_tuesday_45k_period",
+    "is_2d_tue_45k",
+    "is_summer",
+    "film_age_days",
+    "film_age_weeks",
+    "is_opening_week",
+    "planned_chain_mv_shows",
+    "planned_chain_mv_non_plf_shows",
+    "planned_chain_mv_seats",
+    "planned_cin_mv_shows",
+    "planned_cin_mv_seats",
+    "planned_cin_slot_total_shows",
+    "planned_cin_slot_total_seats",
+    "planned_cin_slot_mv_shows",
+    "mv_cin_day_seat_share",
+    "mv_slot_seat_share",
+    "lag7_exact_occ",
+    "lag7_exact_tks",
+    "lag7_tks_over_seats",
+    "mcs_8d_avg_occ",
+    "mcs_8d_avg_tks",
+    "mcs_8d_tks_over_seats",
+    "mv_8d_avg_tks",
+    "mv_8d_w_occ",
+    "mv_8d_avg_age",
+    "mv_8d_so_rate",
+    "mv_exp_avg_tks",
+    "mv_exp_so_rate",
+    "mv_decay_tks",
+    "mv_decay_occ",
+    "csg_exp_avg_occ",
+    "csg_28d_avg_tks",
+    "csg_28d_avg_occ",
+    "cstd_28d_avg_tks",
+    "cstd_28d_avg_occ",
+    "cstd_28d_occ_est",
+    "scr_28d_avg_occ",
+    "scr_28d_occ_est",
+    "ogp_90d_avg_tks",
+    "ogp_90d_occ_est",
+    "cin_14d_avg_tks",
+    "cin_56d_avg_tks",
+    "cin_trend_ratio"
+  ],
+  "ensemble_weights": {
+    "lightgbm_occ": 0.35,
+    "lightgbm_patron": 0.25,
+    "xgboost": 0.25,
+    "hist_gradient_boosting": 0.15
+  },
+  "rolling_origin_cv_pre_q4": [
+    {
+      "fold": "Fold1_Q1_2025",
+      "train_rows": 109673,
+      "val_rows": 27008,
+      "baseline": {
+        "n_shows": 27008,
+        "mae": 0.131224,
+        "rmse": 0.203895,
+        "r2": -0.03279
+      },
+      "lightgbm_occ": {
+        "n_shows": 27008,
+        "mae": 0.068583,
+        "rmse": 0.12613,
+        "r2": 0.60478,
+        "baseline_mae": 0.131224,
+        "mae_improvement_pct": 47.74
+      },
+      "lightgbm_patron": {
+        "n_shows": 27008,
+        "mae": 0.06776,
+        "rmse": 0.124848,
+        "r2": 0.61277,
+        "baseline_mae": 0.131224,
+        "mae_improvement_pct": 48.36
+      },
+      "xgboost": {
+        "n_shows": 27008,
+        "mae": 0.067984,
+        "rmse": 0.127627,
+        "r2": 0.59534,
+        "baseline_mae": 0.131224,
+        "mae_improvement_pct": 48.19
+      },
+      "hist_gradient_boosting": {
+        "n_shows": 27008,
+        "mae": 0.068249,
+        "rmse": 0.125877,
+        "r2": 0.60637,
+        "baseline_mae": 0.131224,
+        "mae_improvement_pct": 47.99
+      },
+      "ensemble": {
+        "n_shows": 27008,
+        "mae": 0.067569,
+        "rmse": 0.125221,
+        "r2": 0.61046,
+        "baseline_mae": 0.131224,
+        "mae_improvement_pct": 48.51
+      }
+    },
+    {
+      "fold": "Fold2_Q2_2025",
+      "train_rows": 136681,
+      "val_rows": 27290,
+      "baseline": {
+        "n_shows": 27290,
+        "mae": 0.118537,
+        "rmse": 0.184623,
+        "r2": 0.0115
+      },
+      "lightgbm_occ": {
+        "n_shows": 27290,
+        "mae": 0.059962,
+        "rmse": 0.108413,
+        "r2": 0.65915,
+        "baseline_mae": 0.118537,
+        "mae_improvement_pct": 49.42
+      },
+      "lightgbm_patron": {
+        "n_shows": 27290,
+        "mae": 0.05959,
+        "rmse": 0.107344,
+        "r2": 0.66583,
+        "baseline_mae": 0.118537,
+        "mae_improvement_pct": 49.73
+      },
+      "xgboost": {
+        "n_shows": 27290,
+        "mae": 0.061172,
+        "rmse": 0.110968,
+        "r2": 0.64289,
+        "baseline_mae": 0.118537,
+        "mae_improvement_pct": 48.39
+      },
+      "hist_gradient_boosting": {
+        "n_shows": 27290,
+        "mae": 0.059965,
+        "rmse": 0.109049,
+        "r2": 0.65514,
+        "baseline_mae": 0.118537,
+        "mae_improvement_pct": 49.41
+      },
+      "ensemble": {
+        "n_shows": 27290,
+        "mae": 0.059627,
+        "rmse": 0.107945,
+        "r2": 0.66208,
+        "baseline_mae": 0.118537,
+        "mae_improvement_pct": 49.7
+      }
+    },
+    {
+      "fold": "Fold3_Q3_2025",
+      "train_rows": 163971,
+      "val_rows": 27551,
+      "baseline": {
+        "n_shows": 27551,
+        "mae": 0.122719,
+        "rmse": 0.197949,
+        "r2": 0.01851
+      },
+      "lightgbm_occ": {
+        "n_shows": 27551,
+        "mae": 0.061181,
+        "rmse": 0.114178,
+        "r2": 0.67345,
+        "baseline_mae": 0.122719,
+        "mae_improvement_pct": 50.15
+      },
+      "lightgbm_patron": {
+        "n_shows": 27551,
+        "mae": 0.060783,
+        "rmse": 0.113308,
+        "r2": 0.67841,
+        "baseline_mae": 0.122719,
+        "mae_improvement_pct": 50.47
+      },
+      "xgboost": {
+        "n_shows": 27551,
+        "mae": 0.061869,
+        "rmse": 0.115978,
+        "r2": 0.66308,
+        "baseline_mae": 0.122719,
+        "mae_improvement_pct": 49.58
+      },
+      "hist_gradient_boosting": {
+        "n_shows": 27551,
+        "mae": 0.06142,
+        "rmse": 0.114633,
+        "r2": 0.67085,
+        "baseline_mae": 0.122719,
+        "mae_improvement_pct": 49.95
+      },
+      "ensemble": {
+        "n_shows": 27551,
+        "mae": 0.060807,
+        "rmse": 0.113742,
+        "r2": 0.67594,
+        "baseline_mae": 0.122719,
+        "mae_improvement_pct": 50.45
+      }
+    }
+  ],
+  "holdout_q4_2025_overall": {
+    "baseline": {
+      "n_shows": 27495,
+      "mae": 0.087791,
+      "rmse": 0.132702,
+      "r2": -0.265
+    },
+    "lightgbm_occ": {
+      "n_shows": 27495,
+      "mae": 0.03718,
+      "rmse": 0.071188,
+      "r2": 0.63596,
+      "baseline_mae": 0.087791,
+      "mae_improvement_pct": 57.65
+    },
+    "lightgbm_patron": {
+      "n_shows": 27495,
+      "mae": 0.037803,
+      "rmse": 0.071983,
+      "r2": 0.62778,
+      "baseline_mae": 0.087791,
+      "mae_improvement_pct": 56.94
+    },
+    "xgboost": {
+      "n_shows": 27495,
+      "mae": 0.037761,
+      "rmse": 0.071541,
+      "r2": 0.63234,
+      "baseline_mae": 0.087791,
+      "mae_improvement_pct": 56.99
+    },
+    "hist_gradient_boosting": {
+      "n_shows": 27495,
+      "mae": 0.037454,
+      "rmse": 0.071734,
+      "r2": 0.63035,
+      "baseline_mae": 0.087791,
+      "mae_improvement_pct": 57.34
+    },
+    "ensemble": {
+      "n_shows": 27495,
+      "mae": 0.037155,
+      "rmse": 0.071005,
+      "r2": 0.63783,
+      "baseline_mae": 0.087791,
+      "mae_improvement_pct": 57.68
+    }
+  },
+  "holdout_q4_2025_segments": {
+    "all_q4_2025": {
+      "baseline": {
+        "n_shows": 27495,
+        "mae": 0.087791,
+        "rmse": 0.132702,
+        "r2": -0.265
+      },
+      "lightgbm_occ": {
+        "n_shows": 27495,
+        "mae": 0.03718,
+        "rmse": 0.071188,
+        "r2": 0.63596,
+        "baseline_mae": 0.087791,
+        "mae_improvement_pct": 57.65
+      },
+      "xgboost": {
+        "n_shows": 27495,
+        "mae": 0.037761,
+        "rmse": 0.071541,
+        "r2": 0.63234,
+        "baseline_mae": 0.087791,
+        "mae_improvement_pct": 56.99
+      },
+      "hist_gradient_boosting": {
+        "n_shows": 27495,
+        "mae": 0.037454,
+        "rmse": 0.071734,
+        "r2": 0.63035,
+        "baseline_mae": 0.087791,
+        "mae_improvement_pct": 57.34
+      },
+      "ensemble": {
+        "n_shows": 27495,
+        "mae": 0.037155,
+        "rmse": 0.071005,
+        "r2": 0.63783,
+        "baseline_mae": 0.087791,
+        "mae_improvement_pct": 57.68
+      },
+      "ensemble_ticket_count_mae": 5.077,
+      "baseline_ticket_count_mae": 14.094
+    },
+    "new_movies_opening_week_age_lt_7": {
+      "baseline": {
+        "n_shows": 6997,
+        "mae": 0.098591,
+        "rmse": 0.150954,
+        "r2": 0.17396
+      },
+      "lightgbm_occ": {
+        "n_shows": 6997,
+        "mae": 0.065704,
+        "rmse": 0.106654,
+        "r2": 0.58765,
+        "baseline_mae": 0.098591,
+        "mae_improvement_pct": 33.36
+      },
+      "xgboost": {
+        "n_shows": 6997,
+        "mae": 0.065891,
+        "rmse": 0.106552,
+        "r2": 0.58844,
+        "baseline_mae": 0.098591,
+        "mae_improvement_pct": 33.17
+      },
+      "hist_gradient_boosting": {
+        "n_shows": 6997,
+        "mae": 0.066128,
+        "rmse": 0.107542,
+        "r2": 0.58076,
+        "baseline_mae": 0.098591,
+        "mae_improvement_pct": 32.93
+      },
+      "ensemble": {
+        "n_shows": 6997,
+        "mae": 0.065886,
+        "rmse": 0.10648,
+        "r2": 0.58899,
+        "baseline_mae": 0.098591,
+        "mae_improvement_pct": 33.17
+      },
+      "ensemble_ticket_count_mae": 9.02,
+      "baseline_ticket_count_mae": 14.543
+    },
+    "holdover_movies_age_ge_7": {
+      "baseline": {
+        "n_shows": 20498,
+        "mae": 0.084104,
+        "rmse": 0.125867,
+        "r2": -1.00678
+      },
+      "lightgbm_occ": {
+        "n_shows": 20498,
+        "mae": 0.027444,
+        "rmse": 0.053989,
+        "r2": 0.63078,
+        "baseline_mae": 0.084104,
+        "mae_improvement_pct": 67.37
+      },
+      "xgboost": {
+        "n_shows": 20498,
+        "mae": 0.028158,
+        "rmse": 0.054678,
+        "r2": 0.62129,
+        "baseline_mae": 0.084104,
+        "mae_improvement_pct": 66.52
+      },
+      "hist_gradient_boosting": {
+        "n_shows": 20498,
+        "mae": 0.027665,
+        "rmse": 0.054355,
+        "r2": 0.62575,
+        "baseline_mae": 0.084104,
+        "mae_improvement_pct": 67.11
+      },
+      "ensemble": {
+        "n_shows": 20498,
+        "mae": 0.027348,
+        "rmse": 0.053782,
+        "r2": 0.63361,
+        "baseline_mae": 0.084104,
+        "mae_improvement_pct": 67.48
+      },
+      "ensemble_ticket_count_mae": 3.731,
+      "baseline_ticket_count_mae": 13.941
+    },
+    "sold_out_shows_is_sold_out_1": {
+      "baseline": {
+        "n_shows": 74,
+        "mae": 0.700607,
+        "rmse": 0.722567,
+        "r2": 0.0
+      },
+      "lightgbm_occ": {
+        "n_shows": 74,
+        "mae": 0.424592,
+        "rmse": 0.463574,
+        "r2": 0.0,
+        "baseline_mae": 0.700607,
+        "mae_improvement_pct": 39.4
+      },
+      "xgboost": {
+        "n_shows": 74,
+        "mae": 0.451351,
+        "rmse": 0.488055,
+        "r2": 0.0,
+        "baseline_mae": 0.700607,
+        "mae_improvement_pct": 35.58
+      },
+      "hist_gradient_boosting": {
+        "n_shows": 74,
+        "mae": 0.432073,
+        "rmse": 0.471029,
+        "r2": 0.0,
+        "baseline_mae": 0.700607,
+        "mae_improvement_pct": 38.33
+      },
+      "ensemble": {
+        "n_shows": 74,
+        "mae": 0.429708,
+        "rmse": 0.467748,
+        "r2": 0.0,
+        "baseline_mae": 0.700607,
+        "mae_improvement_pct": 38.67
+      },
+      "ensemble_ticket_count_mae": 47.162,
+      "baseline_ticket_count_mae": 74.257
+    },
+    "non_sold_out_shows_is_sold_out_0": {
+      "baseline": {
+        "n_shows": 27421,
+        "mae": 0.086137,
+        "rmse": 0.127469,
+        "r2": -0.39664
+      },
+      "lightgbm_occ": {
+        "n_shows": 27421,
+        "mae": 0.036135,
+        "rmse": 0.067093,
+        "r2": 0.61307,
+        "baseline_mae": 0.086137,
+        "mae_improvement_pct": 58.05
+      },
+      "xgboost": {
+        "n_shows": 27421,
+        "mae": 0.036645,
+        "rmse": 0.067001,
+        "r2": 0.61413,
+        "baseline_mae": 0.086137,
+        "mae_improvement_pct": 57.46
+      },
+      "hist_gradient_boosting": {
+        "n_shows": 27421,
+        "mae": 0.036389,
+        "rmse": 0.067534,
+        "r2": 0.60796,
+        "baseline_mae": 0.086137,
+        "mae_improvement_pct": 57.76
+      },
+      "ensemble": {
+        "n_shows": 27421,
+        "mae": 0.036096,
+        "rmse": 0.06682,
+        "r2": 0.61621,
+        "baseline_mae": 0.086137,
+        "mae_improvement_pct": 58.1
+      },
+      "ensemble_ticket_count_mae": 4.964,
+      "baseline_ticket_count_mae": 13.932
+    },
+    "near_sold_out_ge_95pct": {
+      "baseline": {
+        "n_shows": 86,
+        "mae": 0.685062,
+        "rmse": 0.712275,
+        "r2": -4531.94815
+      },
+      "lightgbm_occ": {
+        "n_shows": 86,
+        "mae": 0.416078,
+        "rmse": 0.458117,
+        "r2": -1874.15692,
+        "baseline_mae": 0.685062,
+        "mae_improvement_pct": 39.26
+      },
+      "xgboost": {
+        "n_shows": 86,
+        "mae": 0.443625,
+        "rmse": 0.481355,
+        "r2": -2069.21875,
+        "baseline_mae": 0.685062,
+        "mae_improvement_pct": 35.24
+      },
+      "hist_gradient_boosting": {
+        "n_shows": 86,
+        "mae": 0.424566,
+        "rmse": 0.465792,
+        "r2": -1937.5105,
+        "baseline_mae": 0.685062,
+        "mae_improvement_pct": 38.03
+      },
+      "ensemble": {
+        "n_shows": 86,
+        "mae": 0.421034,
+        "rmse": 0.461607,
+        "r2": -1902.83472,
+        "baseline_mae": 0.685062,
+        "mae_improvement_pct": 38.54
+      },
+      "ensemble_ticket_count_mae": 45.698,
+      "baseline_ticket_count_mae": 72.128
+    },
+    "format_2D": {
+      "baseline": {
+        "n_shows": 19140,
+        "mae": 0.089834,
+        "rmse": 0.137827,
+        "r2": -0.09352
+      },
+      "lightgbm_occ": {
+        "n_shows": 19140,
+        "mae": 0.045131,
+        "rmse": 0.081141,
+        "r2": 0.621,
+        "baseline_mae": 0.089834,
+        "mae_improvement_pct": 49.76
+      },
+      "xgboost": {
+        "n_shows": 19140,
+        "mae": 0.045575,
+        "rmse": 0.081476,
+        "r2": 0.61787,
+        "baseline_mae": 0.089834,
+        "mae_improvement_pct": 49.27
+      },
+      "hist_gradient_boosting": {
+        "n_shows": 19140,
+        "mae": 0.045417,
+        "rmse": 0.081728,
+        "r2": 0.6155,
+        "baseline_mae": 0.089834,
+        "mae_improvement_pct": 49.44
+      },
+      "ensemble": {
+        "n_shows": 19140,
+        "mae": 0.045115,
+        "rmse": 0.080971,
+        "r2": 0.62259,
+        "baseline_mae": 0.089834,
+        "mae_improvement_pct": 49.78
+      },
+      "ensemble_ticket_count_mae": 5.488,
+      "baseline_ticket_count_mae": 11.323
+    },
+    "format_3D": {
+      "baseline": {
+        "n_shows": 2989,
+        "mae": 0.075686,
+        "rmse": 0.108989,
+        "r2": -0.65197
+      },
+      "lightgbm_occ": {
+        "n_shows": 2989,
+        "mae": 0.028933,
+        "rmse": 0.055359,
+        "r2": 0.5738,
+        "baseline_mae": 0.075686,
+        "mae_improvement_pct": 61.77
+      },
+      "xgboost": {
+        "n_shows": 2989,
+        "mae": 0.02971,
+        "rmse": 0.055654,
+        "r2": 0.56925,
+        "baseline_mae": 0.075686,
+        "mae_improvement_pct": 60.75
+      },
+      "hist_gradient_boosting": {
+        "n_shows": 2989,
+        "mae": 0.029069,
+        "rmse": 0.055557,
+        "r2": 0.57074,
+        "baseline_mae": 0.075686,
+        "mae_improvement_pct": 61.59
+      },
+      "ensemble": {
+        "n_shows": 2989,
+        "mae": 0.028924,
+        "rmse": 0.054932,
+        "r2": 0.58034,
+        "baseline_mae": 0.075686,
+        "mae_improvement_pct": 61.78
+      },
+      "ensemble_ticket_count_mae": 4.783,
+      "baseline_ticket_count_mae": 12.592
+    },
+    "format_Man_hinh_lon": {
+      "baseline": {
+        "n_shows": 5366,
+        "mae": 0.087248,
+        "rmse": 0.12592,
+        "r2": -7.83789
+      },
+      "lightgbm_occ": {
+        "n_shows": 5366,
+        "mae": 0.013416,
+        "rmse": 0.027853,
+        "r2": 0.56757,
+        "baseline_mae": 0.087248,
+        "mae_improvement_pct": 84.62
+      },
+      "xgboost": {
+        "n_shows": 5366,
+        "mae": 0.014372,
+        "rmse": 0.028658,
+        "r2": 0.54223,
+        "baseline_mae": 0.087248,
+        "mae_improvement_pct": 83.53
+      },
+      "hist_gradient_boosting": {
+        "n_shows": 5366,
+        "mae": 0.013717,
+        "rmse": 0.028671,
+        "r2": 0.54181,
+        "baseline_mae": 0.087248,
+        "mae_improvement_pct": 84.28
+      },
+      "ensemble": {
+        "n_shows": 5366,
+        "mae": 0.013348,
+        "rmse": 0.02769,
+        "r2": 0.57262,
+        "baseline_mae": 0.087248,
+        "mae_improvement_pct": 84.7
+      },
+      "ensemble_ticket_count_mae": 3.777,
+      "baseline_ticket_count_mae": 24.815
+    }
+  },
+  "top_20_features_lgbm": [
+    {
+      "feature": "screen_id",
+      "importance_split": 5401
+    },
+    {
+      "feature": "planned_chain_mv_non_plf_shows",
+      "importance_split": 1303
+    },
+    {
+      "feature": "mv_cin_day_seat_share",
+      "importance_split": 1005
+    },
+    {
+      "feature": "cin_trend_ratio",
+      "importance_split": 948
+    },
+    {
+      "feature": "mv_decay_occ",
+      "importance_split": 920
+    },
+    {
+      "feature": "cin_14d_avg_tks",
+      "importance_split": 887
+    },
+    {
+      "feature": "ogp_90d_avg_tks",
+      "importance_split": 850
+    },
+    {
+      "feature": "cin_56d_avg_tks",
+      "importance_split": 802
+    },
+    {
+      "feature": "cstd_28d_avg_tks",
+      "importance_split": 797
+    },
+    {
+      "feature": "mv_8d_avg_age",
+      "importance_split": 784
+    },
+    {
+      "feature": "planned_cin_mv_seats",
+      "importance_split": 783
+    },
+    {
+      "feature": "planned_chain_mv_shows",
+      "importance_split": 772
+    },
+    {
+      "feature": "show_month",
+      "importance_split": 767
+    },
+    {
+      "feature": "planned_chain_mv_seats",
+      "importance_split": 745
+    },
+    {
+      "feature": "mcs_8d_tks_over_seats",
+      "importance_split": 725
+    },
+    {
+      "feature": "planned_cin_mv_shows",
+      "importance_split": 699
+    },
+    {
+      "feature": "cstd_28d_occ_est",
+      "importance_split": 696
+    },
+    {
+      "feature": "day_category",
+      "importance_split": 683
+    },
+    {
+      "feature": "mv_exp_avg_tks",
+      "importance_split": 674
+    },
+    {
+      "feature": "show_hour",
+      "importance_split": 672
+    }
+  ]
+}
